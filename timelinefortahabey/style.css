@@ -1,0 +1,184 @@
+/* General styles */
+.letron-timeline-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: none; /* Prevents browser bounce effects */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+.letron-timeline-container {
+    position: relative;
+    width: 200%;
+    min-height: 50vh; /* Ensure minimum height */
+    background: linear-gradient(to right, white 34%, #0a2649 34%, #0a2649 72%, white 72%);
+    overflow: visible; /* Allow content to extend beyond container */
+    touch-action: pan-y; /* Allow vertical touch scrolling */
+    will-change: transform; /* Performance optimization */
+}
+.letron-y2009 { left: 5%; }
+.letron-y2013 { left: 15%; }
+.letron-y2016 { left: 25%; }
+.letron-y2018 { left: 35%; }
+.letron-y2019 { left: 45%; }
+.letron-y2020 { left: 55%; }
+.letron-y2022 { left: 65%; }
+.letron-y2023 { left: 75%; }
+.letron-y2024 { left: 85%; }
+.letron-y2025 { left: 95%; }
+.letron-timeline {
+    position: relative;
+    width: 100%;
+}
+.letron-timeline-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #6b7883;
+    z-index: 1;
+}
+.letron-timeline-line::after {
+    content: '';
+    position: absolute;
+    width: 38%;
+    height: 100%;
+    background-color: #89a0b8;
+    z-index: 2;
+}
+.letron-timeline-item {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+.letron-timeline-year {
+    font-weight: bold;
+    color: #0a2649;
+    position: absolute;
+    transform: translateX(-25%);
+    white-space: nowrap;
+}
+.letron-year-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #6b7883;
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+.letron-vertical-line {
+    width: 1px;
+    background-color: #6b7883;
+    position: absolute;
+    z-index: 3;
+}
+.letron-timeline-content {
+    position: absolute;
+    max-width: 100px;
+    text-align: left;
+    line-height: 1.3;
+    color: #333;
+    z-index: 3;
+}
+.letron-event-item { position: relative; }
+.letron-timeline-item.letron-dark .letron-timeline-year { color: white; }
+.letron-timeline-item.letron-dark .letron-year-dot,
+.letron-timeline-item.letron-dark .letron-vertical-line { background-color: #89a0b8; }
+.letron-timeline-item.letron-dark .letron-timeline-content { color: #e0e0e0; }
+
+/* Responsive positioning */
+@media (min-width: 1441px) {
+    .letron-timeline { height: 50vh; }
+    .letron-timeline-line { top: 24vh; left: 0; }
+    .letron-timeline-line::after { top: 0; left: 34%; }
+    .letron-timeline-item { top: 16vh; }
+    .letron-timeline-year { top: 0; left: 0; font-size: 1.5rem; }
+    .letron-year-dot { top: 0; left: 0; }
+    .letron-vertical-line { top: 0; height: 100%; left: 0; }
+    .letron-timeline-content { top: 10px; left: 10px; width: 100px; font-size: 0.75rem; }
+    .letron-event-item:nth-child(2) .letron-year-dot { top: 4vh; }
+    .letron-event-item:nth-child(3) .letron-year-dot { top: 18vh; }
+    .letron-event-item:nth-child(2) .letron-vertical-line { top: 4vh; height: 14vh; }
+    .letron-event-item:nth-child(3) .letron-vertical-line { top: 18.5vh; height: 10vh; }
+    .letron-event-item:nth-child(2) .letron-timeline-content { top: 10vh; }
+    .letron-event-item:nth-child(3) .letron-timeline-content { top: 20vh; }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .letron-timeline { height: 50vh; }
+    .letron-timeline-line { top: 24vh; left: 0; }
+    .letron-timeline-line::after { top: 0; left: 34%; }
+    .letron-timeline-item { top: 16vh; }
+    .letron-timeline-year { top: 0; left: 0; font-size: 1.6rem; }
+    .letron-year-dot { top: 0; left: 0; }
+    .letron-vertical-line { top: 0; height: 100%; left: 0; }
+    .letron-timeline-content { top: 10px; left: 10px; width: 120px; font-size: 0.85rem; }
+    .letron-event-item:nth-child(2) .letron-year-dot { top: 4vh; }
+    .letron-event-item:nth-child(3) .letron-year-dot { top: 18vh; }
+    .letron-event-item:nth-child(2) .letron-vertical-line { top: 4vh; height: 14vh; }
+    .letron-event-item:nth-child(3) .letron-vertical-line { top: 18.5vh; height: 10vh; }
+    .letron-event-item:nth-child(2) .letron-timeline-content { top: 10vh; }
+    .letron-event-item:nth-child(3) .letron-timeline-content { top: 20vh; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .letron-timeline { height: 40vh; }
+    .letron-timeline-line { top: 20vh; left: 0; }
+    .letron-timeline-line::after { top: 0; left: 34%; }
+    .letron-timeline-item { top: 14vh; }
+    .letron-timeline-year { top: 0; left: 0; font-size: 1.5rem; }
+    .letron-year-dot { top: 0; left: 0; }
+    .letron-vertical-line { top: 0; height: 100%; left: 0; }
+    .letron-timeline-content { top: 8px; left: 8px; width: 90px; font-size: 0.7rem; }
+    .letron-event-item:nth-child(2) .letron-year-dot { top: 4vh; }
+    .letron-event-item:nth-child(3) .letron-year-dot { top: 14.5vh; }
+    .letron-event-item:nth-child(2) .letron-vertical-line { top: 4vh; height: 11vh; }
+    .letron-event-item:nth-child(3) .letron-vertical-line { top: 14.5vh; height: 8vh; }
+    .letron-event-item:nth-child(2) .letron-timeline-content { top: 8vh; }
+    .letron-event-item:nth-child(3) .letron-timeline-content { top: 16vh; }
+}
+@media (min-width: 571px) and (max-width: 768px) {
+    .letron-timeline { height: 35vh; }
+    .letron-timeline-line { top: 17.5vh; left: 0; }
+    .letron-timeline-line::after { top: 0; left: 34%; }
+    .letron-timeline-item { top: 12vh; }
+    .letron-timeline-year { top: 0; left: 0; font-size: 1.4rem; }
+    .letron-year-dot { top: 0; left: 0; }
+    .letron-vertical-line { top:FR 0; height: 100%; left: 0; }
+    .letron-timeline-content { top: 7px; left: 7px; width: 80px; font-size: 0.65rem; }
+    .letron-event-item:nth-child(2) .letron-year-dot { top: 4vh; }
+    .letron-event-item:nth-child(3) .letron-year-dot { top: 12.6vh; }
+    .letron-event-item:nth-child(2) .letron-vertical-line { top: 4vh; height: 9vh; }
+    .letron-event-item:nth-child(3) .letron-vertical-line { top: 13vh; height: 6vh; }
+    .letron-event-item:nth-child(2) .letron-timeline-content { top: 7vh; }
+    .letron-event-item:nth-child(3) .letron-timeline-content { top: 14vh; }
+}
+@media (min-width: 375px) and (max-width: 570px) {
+    .letron-timeline { height: 30vh; }
+    .letron-timeline-line { top: 15vh; left: 0; }
+    .letron-timeline-line::after { top: 0; left: 34%; }
+    .letron-timeline-item { top: 10vh; }
+    .letron-timeline-year { top: 0; left: 0; font-size: 1.3rem; }
+    .letron-year-dot { top: 0; left: 0; }
+    .letron-vertical-line { top: 0; height: 100%; left: 0; }
+    .letron-timeline-content { top: 6px; left: 6px; width: 70px; font-size: 0.6rem; }
+    .letron-event-item:nth-child(2) .letron-year-dot { top: 3.5vh; }
+    .letron-event-item:nth-child(3) .letron-year-dot { top: 10.8vh; }
+    .letron-event-item:nth-child(2) .letron-vertical-line { top: 3.5vh; height: 7vh; }
+    .letron-event-item:nth-child(3) .letron-vertical-line { top: 11vh; height: 7vh; }
+    .letron-event-item:nth-child(2) .letron-timeline-content { top: 6vh; }
+    .letron-event-item:nth-child(3) .letron-timeline-content { top: 12vh; }
+}
+@media (max-width: 374px) {
+    .letron-timeline { height: 25vh; }
+    .letron-timeline-line { top: 12.5vh; left: 0; }
+    .letron-timeline-line::after { top: 0; left: 34%; }
+    .letron-timeline-item { top: 8vh; }
+    .letron-timeline-year { top: 0; left: 0; font-size: 1.2rem; }
+    .letron-year-dot { top: 0; left: 0; }
+    .letron-vertical-line { top: 0; height: 100%; left: 0; }
+    .letron-timeline-content { top: 5px; left: 5px; width: 60px; font-size: 0.55rem; }
+    .letron-event-item:nth-child(2) .letron-year-dot { top: 2vh; }
+    .letron-event-item:nth-child(3) .letron-year-dot { top: 9vh; }
+    .letron-event-item:nth-child(2) .letron-vertical-line { top: 2.1vh; height: 6vh; }
+    .letron-event-item:nth-child(3) .letron-vertical-line { top: 9.5vh; height: 5vh; }
+    .letron-event-item:nth-child(2) .letron-timeline-content { top: 5vh; }
+    .letron-event-item:nth-child(3) .letron-timeline-content { top: 10vh; }
+}

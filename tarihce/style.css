@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins');
+.tarihce-timeline-future-line,
+.tarihce-timeline-future-line-progress {
+    background-size: 100% 12px;
+    background-repeat: repeat-y;
+    background-position: 0 0;
+    animation: 1.5s linear infinite moveDots
+}
+
+.acm-tarihce-yazi {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -200px;
+    overflow: visible;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+.replacement-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden
+    }
+}
+
+.tarihce-timeline-future {
+    position: relative;
+    margin-top: 40px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.tarihce-timeline-future-line {
+    width: 3px;
+    height: 350px !important;
+    margin-top: -345px;
+    background-image: linear-gradient(to bottom, #000 50%, transparent 50%);
+    position: relative;
+    transform: translateX(-50%)
+}
+
+.tarihce-timeline-future-line-progress {
+    width: 100%;
+    height: 0%;
+    background-image: linear-gradient(to bottom, #c69a51 50%, transparent 50%);
+    transition: height .5s ease-out
+}
+
+@keyframes moveDots {
+    0% {
+        background-position: 0 0
+    }
+
+    100% {
+        background-position: 0 12px
+    }
+}
+
+.tarihce-js-timeline-card-point-box {
+    position: relative
+}
+
+.kurulus-heading {
+    position: absolute;
+    bottom: calc(100% + 20px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #c69a51;
+    font-weight: 700;
+    font-size: 16px;
+    z-index: 1;
+    text-align: center
+}
+
+@media (min-width:981px) {
+    .kurulus-heading {
+        bottom: calc(100% + 30px);
+        left: 30px;
+        font-size: 2rem
+    }
+}
+
+.tarihce-bulleted-list {
+    list-style: none !important;
+    padding: 0;
+    margin: 0;
+    text-align: left
+}
+
+.tarihce-bulleted-list li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 10px
+}
+
+.tarihce-bulleted-list li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotate(45deg);
+    width: 16px;
+    height: 16px;
+    background: #c69a51;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .1)
+}
+
+.body-tarihce {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f4f4;
+    color: #333;
+    overflow-x: hidden
+}
+
+.tarihce-format-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    position: relative
+}
+
+.tarihce-timeline-block {
+    padding: 300px 0
+}
+
+.tarihce-timeline {
+    display: inline-block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative
+}
+
+.tarihce-timeline-line {
+    width: 3px;
+    background-color: #000;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0
+}
+
+.tarihce-timeline-line-progress {
+    width: 100%;
+    height: 20%;
+    background-color: #c69a51;
+    transition: height .5s ease-out;
+    z-index: 0
+}
+
+.tarihce-timeline-item {
+    margin: 0;
+    position: relative
+}
+
+.tarihce-timeline-item:nth-child(2n) {
+    text-align: right
+}
+
+.tarihce-timeline-card-box {
+    padding: 0 0 20px 47.1%
+}
+
+.tarihce-timeline-card-img-box {
+    background: #333;
+    padding: 20px;
+    border-radius: 8px 8px 0 0;
+    text-align: center
+}
+
+.tarihce-timeline-card-img-box h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #fff;
+    text-transform: uppercase
+}
+
+.tarihce-timeline-card-point {
+    height: 75px;
+    width: 75px;
+    border: none;
+    background-image: url('./acmproje-fav-siyah.png');
+    background-size: cover;
+    background-position: center;
+    transition: transform .3s;
+    position: relative;
+    margin-left: -8.5px;
+    z-index: 2
+}
+
+.tarihce-timeline-card-point-cover {
+    content: "";
+    position: absolute;
+    top: 40px;
+    left: 35px;
+    width: 75px;
+    height: 75px;
+    transform: translate(-50%, -50%);
+    background-color: #f4f4f4;
+    border-radius: 50%;
+    z-index: 0
+}
+
+.tarihce-js-active .tarihce-timeline-card-point {
+    background-size: cover;
+    background-position: center;
+    background-image: url('./acmproje-fav-kahverengi.png')
+}
+
+.tarihce-timeline-card-point:hover {
+    transform: scale(1.1)
+}
+
+.tarihce-timeline-card-item {
+    display: inline-block;
+    width: 45%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+    opacity: 0;
+    transition: transform .5s, opacity .5s;
+    position: relative;
+    padding: 15px;
+    margin-bottom: 20px
+}
+
+.tarihce-timeline-item:nth-child(odd) .tarihce-timeline-card-item {
+    transform: translateX(-200%)
+}
+
+.tarihce-timeline-item:nth-child(2n) .tarihce-timeline-card-item {
+    transform: translateX(200%)
+}
+
+.tarihce-js-active.tarihce-timeline-item:nth-child(odd) .tarihce-timeline-card-item {
+    animation: .8s cubic-bezier(.25, .1, .25, 1) forwards slideInFromLeft
+}
+
+.tarihce-js-active.tarihce-timeline-item:nth-child(2n) .tarihce-timeline-card-item {
+    animation: .8s cubic-bezier(.25, .1, .25, 1) forwards slideInFromRight
+}
+
+.tarihce-timeline-card-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .3)
+}
+
+.tarihce-timeline-card-info {
+    padding: 20px
+}
+
+.tarihce-timeline-card-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #666
+}
+
+@keyframes slideOutToLeft {
+    0% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-200%)
+    }
+}
+
+@keyframes slideOutToRight {
+    0% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(200%)
+    }
+}
+
+.tarihce-js-exit.tarihce-timeline-item:nth-child(odd) .tarihce-timeline-card-item {
+    animation: .8s cubic-bezier(.25, .1, .25, 1) forwards slideOutToLeft
+}
+
+.tarihce-js-exit.tarihce-timeline-item:nth-child(2n) .tarihce-timeline-card-item {
+    animation: .8s cubic-bezier(.25, .1, .25, 1) forwards slideOutToRight
+}
+
+@keyframes slideInFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-200%)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes slideInFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(200%)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@media (min-width:1161px) {
+    .tarihce-timeline-card-box {
+        padding: 0 0 20px 47.5%
+    }
+}
+
+@media only screen and (max-width:980px) {
+    .tarihce-timeline-future-line {
+        left: -20px;
+        transform: none;
+        margin-top: -385px;
+        z-index: 0;
+        height: 365px !important
+    }
+
+    .tarihce-timeline-future {
+        align-items: flex-start;
+        padding-left: 40px
+    }
+
+    .handwriting-svg {
+        margin-left: auto !important
+    }
+
+    .tarihce-timeline-card-point-cover {
+        top: 35px;
+        left: 35px;
+        width: 65px;
+        height: 65px;
+        z-index: 0
+    }
+
+    .tarihce-timeline-line {
+        left: 20px;
+        transform: none
+    }
+
+    .tarihce-format-container {
+        width: 95%;
+        padding: 20px
+    }
+
+    .tarihce-timeline-block {
+        padding: 200px 0
+    }
+
+    .tarihce-timeline-item:nth-child(2n),
+    .tarihce-timeline-item:nth-child(odd) {
+        text-align: left;
+        z-index: 1
+    }
+
+    .tarihce-timeline-card-box {
+        display: flex;
+        align-items: center;
+        padding: 0 0 20px
+    }
+
+    .tarihce-timeline-card-item {
+        width: 90%;
+        margin: 20px 0;
+        transform: translateX(0)
+    }
+
+    .tarihce-timeline-card-point {
+        height: 65px;
+        width: 65px;
+        margin-left: -11px
+    }
+
+    .tarihce-timeline-card-point-box {
+        vertical-align: middle;
+        margin: 0;
+        z-index: 2
+    }
+}
+
+@media only screen and (max-width:767px) {
+    .tarihce-format-container {
+        width: 95%;
+        padding: 20px
+    }
+
+    .tarihce-timeline-block {
+        padding: 200px 0
+    }
+
+    .tarihce-timeline-line {
+        left: 20px;
+        transform: none
+    }
+
+    .tarihce-timeline-card-box {
+        padding: 0 0 20px
+    }
+
+    .tarihce-timeline-item,
+    .tarihce-timeline-item:nth-child(2n),
+    .tarihce-timeline-item:nth-child(odd) {
+        text-align: left
+    }
+
+    .tarihce-timeline-card-item {
+        width: 90%;
+        margin: 20px 0
+    }
+}
+
+@media only screen and (max-width:639px) {
+    .tarihce-timeline-title {
+        font-size: 60px
+    }
+
+    .tarihce-timeline-card-info {
+        padding: 10px 15px
+    }
+
+    .tarihce-timeline-card-desc {
+        font-size: 14px
+    }
+}
+
+@media (min-width:768px) and (max-width:979px) {
+    .tarihce-format-container {
+        width: 750px
+    }
+}
+
+@media (min-width:980px) and (max-width:1161px) {
+    .tarihce-format-container {
+        width: 960px
+    }
+
+    .tarihce-timeline-future-line {
+        transform: none;
+        margin-top: -385px;
+        z-index: 0;
+        height: 365px !important
+    }
+
+    .handwriting-svg {
+        margin-left: auto;
+        max-width: 450px
+    }
+}

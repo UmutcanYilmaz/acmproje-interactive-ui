@@ -1,0 +1,299 @@
+/* Essential FlipBook Styles with updated â€œflipbook-dmo-â€ prefixes */
+
+.flipbook-dmo-page-styling {
+    margin: 0;
+    perspective: 1000px;
+    overflow: hidden;
+    background-image: radial-gradient(
+      circle farthest-corner at 50% 50%,
+      hsl(187 20% 88%) 30%,
+      hsl(149 20% 94%) 100%
+    );
+    padding: 2rem 0 5rem 10rem;
+    transition: padding 0.5s ease;
+  }
+  
+  .flipbook-dmo-book-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .flipbook-dmo-book {
+    position: relative;
+    display: flex;
+    margin: auto;
+    width: 70%;
+    max-width: 400px;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    transition: translate 1s;
+    translate: calc(min(var(--c), 1) * 25%) 0%;
+    rotate: 1 0 0 12deg;
+    height: auto;
+    max-height: 75vh;
+    left: 0;
+    right: 0;
+  }
+  
+  /* Specific adjustment for medium screens where overflow occurs */
+  @media (max-width: 1065px) {
+    .flipbook-dmo-book {
+      max-width: 350px;
+      translate: calc(min(var(--c), 1) * 15%) 0%;
+      width: 65%;
+    }
+    .flipbook-dmo-page-styling {
+      padding: 2rem 0 5rem 20rem;
+    }
+  }
+  
+  /* Media query for screens smaller than 768px */
+  @media (max-width: 768px) {
+    .flipbook-dmo-book {
+      max-width: 300px !important;
+      rotate: 1 0 0 8deg;
+      max-height: 70vh;
+      translate: calc(min(var(--c), 1) * 10%) 0%;
+      width: 60%;
+    }
+    /* Adjust page thickness for smaller screens */
+    .flipbook-dmo-page {
+      --thickness: 0.8 !important;
+    }
+    .flipbook-dmo-page-styling {
+      padding: 2rem 0 5rem 15rem;
+    }
+  }
+  
+  /* Media query for very small screens */
+  @media (max-width: 480px) {
+    .flipbook-dmo-book {
+      max-width: 200px !important;
+      rotate: 1 0 0 5deg;
+      max-height: 65vh;
+      translate: calc(min(var(--c), 1) * 5%) 0%;
+      width: 55%;
+    }
+    .flipbook-dmo-front::after,
+    .flipbook-dmo-back::after {
+      font-size: 0.6em;
+    }
+    .flipbook-dmo-page-styling {
+      padding: 2rem 0 5rem 8rem;
+    }
+    .flipbook-dmo-controls {
+      bottom: 10px;
+    }
+    .flipbook-dmo-control-btn {
+      width: 40px;
+      height: 40px;
+      margin: 0 5px;
+    }
+  }
+  
+  .flipbook-dmo-page {
+    --thickness: 1.5;
+    flex: none;
+    display: flex;
+    width: 100%;
+    pointer-events: all;
+    user-select: none;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 1s,
+      rotate 1s ease-in
+        calc(
+          (min(var(--i), var(--c)) - max(var(--i), var(--c))) * 50ms
+        );
+    translate: calc(var(--i) * -100%) 0px 0px;
+    transform: translateZ(
+      calc((var(--c) - var(--i) - 0.5) * calc(var(--thickness) * 0.2cqmin))
+    );
+    rotate: 0 1 0 calc(clamp(0, var(--c) - var(--i), 1) * -180deg);
+    box-shadow: 0em 0.5em 1em -0.2em #00000020;
+    margin-left: 1px;
+  }
+  
+  .flipbook-dmo-page:hover {
+    box-shadow: 0em 0.8em 1.5em -0.1em #00000030;
+  }
+  
+  .flipbook-dmo-front,
+  .flipbook-dmo-back {
+    position: relative;
+    flex: none;
+    width: 100%;
+    backface-visibility: hidden;
+    overflow: hidden;
+    background-color: #fff;
+    translate: 0px;
+    padding: 0;
+    transition: filter 0.3s ease;
+  }
+  
+  .flipbook-dmo-back {
+    translate: -100% 0;
+    rotate: 0 1 0 180deg;
+  }
+  
+  /* Image styling */
+  .flipbook-dmo-front img,
+  .flipbook-dmo-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Page numbering */
+  .flipbook-dmo-front::after,
+  .flipbook-dmo-back::after {
+    position: absolute;
+    bottom: 1em;
+    counter-increment: page;
+    content: counter(page) ".";
+    font-size: 0.8em;
+    z-index: 10;
+    text-shadow: 0 0 5px white;
+  }
+  
+  .flipbook-dmo-cover::after {
+    content: "";
+  }
+  
+  .flipbook-dmo-front::after {
+    right: 1em;
+  }
+  .flipbook-dmo-back::after {
+    left: 1em;
+  }
+  
+  /* Border radius */
+  .flipbook-dmo-front {
+    border-radius: 0.1em 0.5em 0.5em 0.1em;
+  }
+  .flipbook-dmo-back {
+    border-radius: 0.5em 0.1em 0.1em 0.5em;
+  }
+  
+  /* Counter reset for page numbers */
+  .flipbook-dmo-book {
+    counter-reset: page -1;
+  }
+  
+  :root {
+    --btn-bg: #ffffff;
+    --btn-hover-bg: #f9f9f9;
+    --btn-active-bg: #eaeaea;
+    --shadow-light: rgba(255, 255, 255, 0.7);
+    --shadow-dark: rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Left (Previous) Control */
+  .flipbook-dmo-control-btn.flipbook-dmo-prev-btn {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  /* Right (Next) Control */
+  .flipbook-dmo-control-btn.flipbook-dmo-next-btn {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  /* Neumorphic Button Base Style */
+  .flipbook-dmo-control-btn {
+    background: var(--btn-bg);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+      -4px -4px 8px var(--shadow-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .flipbook-dmo-control-btn:hover {
+    background: var(--btn-hover-bg);
+    box-shadow: 2px 2px 4px var(--shadow-dark),
+      -2px -2px 4px var(--shadow-light);
+    transform: translateY(-2px);
+  }
+  
+  .flipbook-dmo-control-btn:active {
+    background: var(--btn-active-bg);
+    box-shadow: inset 2px 2px 4px var(--shadow-dark);
+    transform: translateY(0);
+  }
+  
+  /* Page Indicator remains centered at the bottom */
+  .flipbook-dmo-page-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 14px;
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+      -4px -4px 8px var(--shadow-light);
+    backdrop-filter: blur(8px);
+  }
+  
+  /* Floating Circular Download Button at Bottom Right */
+  .flipbook-dmo-download-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--btn-bg);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+      -4px -4px 8px var(--shadow-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .flipbook-dmo-download-btn:hover {
+    background: var(--btn-hover-bg);
+    box-shadow: 2px 2px 4px var(--shadow-dark),
+      -2px -2px 4px var(--shadow-light);
+    transform: translateY(-2px);
+  }
+  
+  .flipbook-dmo-download-btn:active {
+    background: var(--btn-active-bg);
+    box-shadow: inset 2px 2px 4px var(--shadow-dark);
+    transform: translateY(0);
+  }
+  
+  /* Hide left/right navigation controls on tablets and mobile */
+  @media (max-width: 768px) {
+    .flipbook-dmo-control-btn.flipbook-dmo-prev-btn,
+    .flipbook-dmo-control-btn.flipbook-dmo-next-btn {
+      display: none;
+    }
+  }  
